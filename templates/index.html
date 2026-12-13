@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Sentinel — Intrusion Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2 28 7v8c0 7.4-4.8 12.2-12 15-7.2-2.8-12-7.6-12-15V7l12-5Z"/><path d="m11 16 3.2 3.2L21.5 12"/></svg>
+        </div>
+        <div><strong>Sentinel</strong><span>Cyber Defense</span></div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <span class="nav-label">Workspace</span>
+        <button class="nav-item on" data-tab="live">
+          <svg viewBox="0 0 24 24"><path d="M3 12h3l2-5 4 10 3-7 2 2h4"/></svg>
+          <span>Live monitor</span><i></i>
+        </button>
+        <button class="nav-item" data-tab="check">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span>Analyze traffic</span>
+        </button>
+        <button class="nav-item" data-tab="batch">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
+          <span>CSV scanner</span>
+        </button>
+        <button class="nav-item" data-tab="model">
+          <svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>
+          <span>Model report</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status"><span class="status-pulse"></span><div><strong>Engine online</strong><small>ML model ready</small></div></div>
+        <div class="version">SENTINEL CORE <span>v2.4</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-dot"></span>Sentinel</div>
+        <div class="topbar-meta">
+          <span class="secure-label"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Encrypted session</span>
+          <span class="clock" id="clock">--:--:--</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="live" class="page on">
+          <div class="page-heading">
+            <div><span class="eyebrow">Security operations</span><h1>Network overview</h1><p>Real-time simulated traffic analysis powered by your trained detection model.</p></div>
+            <button class="primary-btn" id="toggle"><span class="btn-dot"></span><span>Start monitoring</span></button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-5 4 10 3-7 2 2h2"/></svg></div>
+              <div><span>Packets analyzed</span><strong id="total">0</strong><small><i class="up">↗</i> Live session</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></div>
+              <div><span>Threats detected</span><strong id="threats">0</strong><small id="threat-caption">Waiting for traffic</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+              <div><span>Threat rate</span><strong id="rate">0%</strong><small>Of analyzed traffic</small></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel traffic-panel">
+              <div class="panel-head">
+                <div><span class="live-badge" id="live-badge"><i></i> Idle</span><h2>Traffic activity</h2></div>
+                <span class="panel-note">LAST 80 PACKETS</span>
+              </div>
+              <div class="chart-wrap">
+                <div class="chart-grid"></div>
+                <div id="strip" class="packet-strip" aria-label="Recent packet activity"></div>
+              </div>
+              <div class="legend"><span><i class="normal"></i>Normal</span><span><i class="dos"></i>DoS</span><span><i class="probe"></i>Probe</span><span><i class="r2l"></i>R2L</span><span><i class="u2r"></i>U2R</span></div>
+            </article>
+
+            <article class="panel status-panel">
+              <div class="panel-head"><div><h2>Detection engine</h2><p>Model health</p></div><span class="healthy">HEALTHY</span></div>
+              <div class="radar">
+                <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div>
+                <div class="radar-sweep"></div><div class="radar-core"><svg viewBox="0 0 32 32"><path d="M16 2 28 7v8c0 7.4-4.8 12.2-12 15-7.2-2.8-12-7.6-12-15V7l12-5Z"/><path d="m11 16 3.2 3.2L21.5 12"/></svg></div>
+              </div>
+              <div class="engine-stats"><div><span>Latency</span><strong>18 ms</strong></div><div><span>Coverage</span><strong>9 features</strong></div></div>
+            </article>
+          </div>
+
+          <article class="panel log-panel">
+            <div class="panel-head"><div><h2>Live event stream</h2><p>Latest classified connections</p></div><span class="panel-note">AUTO-REFRESH</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Protocol</th><th>Classification</th><th>Severity</th><th>Confidence</th></tr></thead><tbody id="log"></tbody></table></div>
+            <div class="empty-state" id="log-empty"><div class="empty-icon">⌁</div><strong>No events yet</strong><span>Start monitoring to begin the live event stream.</span></div>
+          </article>
+        </section>
+
+        <section id="check" class="page">
+          <div class="page-heading"><div><span class="eyebrow">Manual inspection</span><h1>Analyze a connection</h1><p>Enter network features or load a realistic scenario to classify a connection.</p></div></div>
+          <div class="analysis-layout">
+            <article class="panel form-panel">
+              <div class="panel-head"><div><h2>Connection features</h2><p>All fields are used by the ML model</p></div><span class="panel-note">9 INPUTS</span></div>
+              <div class="preset-row"><span>Load scenario</span><div id="presets"></div></div>
+              <div id="fields" class="fields-grid"></div>
+              <button class="primary-btn full" id="analyse"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Analyze connection</button>
+            </article>
+            <article class="panel result-panel">
+              <div class="panel-head"><div><h2>Analysis result</h2><p>ML classification output</p></div></div>
+              <div id="result" role="status" aria-live="polite">
+                <div class="result-placeholder"><div class="scan-target"><span></span><i></i></div><h3>Ready to inspect</h3><p>Complete the connection features and run an analysis.</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="batch" class="page">
+          <div class="page-heading"><div><span class="eyebrow">Bulk processing</span><h1>CSV scanner</h1><p>Upload traffic data for high-speed classification. The first 500 rows are processed.</p></div></div>
+          <article class="panel upload-panel">
+            <div class="panel-head"><div><h2>Upload traffic dataset</h2><p>CSV files up to 2 MB</p></div><span class="panel-note">BATCH MODE</span></div>
+            <label class="dropzone" id="dropzone" for="file">
+              <input type="file" id="file" accept=".csv">
+              <div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg></div>
+              <strong>Drop your CSV here</strong><span>or click to browse from your device</span>
+              <small>Required columns: duration, protocol, src_bytes, dst_bytes, conn_count, serror_rate, failed_logins, unique_ports, root_access</small>
+            </label>
+            <div id="summary" role="status" aria-live="polite"></div>
+          </article>
+        </section>
+
+        <section id="model" class="page">
+          <div class="page-heading"><div><span class="eyebrow">Model intelligence</span><h1>Performance report</h1><p>Training metrics, feature influence, and classification performance.</p></div></div>
+          <div id="report" class="report-wrap"><div class="report-loading"><span></span><span></span><span></span></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
